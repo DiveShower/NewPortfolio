@@ -25,6 +25,18 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Trash2 } from "lucide-react";
 
+const skillSchema = z.object({
+  id: z.string(),
+  name: z.string().min(1, "El nombre es obligatorio"),
+  icon: z.string().min(1, "El ícono es obligatorio"),
+});
+
+const skillCategorySchema = z.object({
+  id: z.string(),
+  title: z.string().min(1, "El título es obligatorio"),
+  items: z.array(skillSchema),
+});
+
 const projectSchema = z.object({
   id: z.string(),
   title: z.string().min(1, "El título es obligatorio"),
@@ -44,6 +56,10 @@ const contentSchema = z.object({
     paragraph1: z.string().min(1, "El párrafo es obligatorio"),
     paragraph2: z.string().min(1, "El párrafo es obligatorio"),
     image: z.string().url("Debe ser una URL válida"),
+  }),
+  skills: z.object({
+      title: z.string().min(1, "El título es obligatorio"),
+      categories: z.array(skillCategorySchema),
   }),
   projects: z.object({
     title: z.string().min(1, "El título es obligatorio"),
@@ -67,13 +83,19 @@ export default function AdminDashboard() {
     values: {
       hero: content.hero,
       about: content.about,
+      skills: content.skills,
       projects: content.projects,
     },
   });
 
-  const { fields, append, remove } = useFieldArray({
+  const { fields: projectFields, append: appendProject, remove: removeProject } = useFieldArray({
     control: form.control,
     name: "projects.items",
+  });
+
+  const { fields: skillCategoryFields, append: appendSkillCategory, remove: removeSkillCategory } = useFieldArray({
+      control: form.control,
+      name: "skills.categories"
   });
 
   const onSubmit = (data: z.infer<typeof contentSchema>) => {
@@ -93,9 +115,10 @@ export default function AdminDashboard() {
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)}>
             <Tabs defaultValue="hero">
-              <TabsList className="grid w-full grid-cols-3">
+              <TabsList className="grid w-full grid-cols-4">
                 <TabsTrigger value="hero">Héroe</TabsTrigger>
                 <TabsTrigger value="about">Sobre Mí</TabsTrigger>
+                <TabsTrigger value="skills">Habilidades</TabsTrigger>
                 <TabsTrigger value="projects">Proyectos</TabsTrigger>
               </TabsList>
               <TabsContent value="hero" className="space-y-4 pt-4">
@@ -180,6 +203,50 @@ export default function AdminDashboard() {
                   )}
                 />
               </TabsContent>
+              <TabsContent value="skills" className="space-y-4 pt-4">
+                 <FormField
+                  control={form.control}
+                  name="skills.title"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Título de la Sección</FormLabel>
+                      <FormControl>
+                        <Input {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <div className="space-y-6">
+                  {skillCategoryFields.map((categoryField, categoryIndex) => (
+                      <Card key={categoryField.id} className="p-4">
+                          <div className="flex justify-between items-center mb-4">
+                            <h4 className="font-semibold">Categoría {categoryIndex + 1}</h4>
+                            <Button
+                              type="button"
+                              variant="destructive"
+                              size="icon"
+                              onClick={() => removeSkillCategory(categoryIndex)}
+                            >
+                              <Trash2 className="h-4 w-4" />
+                            </Button>
+                          </div>
+                           <FormField
+                              control={form.control}
+                              name={`skills.categories.${categoryIndex}.title`}
+                              render={({ field }) => (
+                                  <FormItem>
+                                      <FormLabel>Título de Categoría</FormLabel>
+                                      <FormControl><Input {...field} /></FormControl>
+                                      <FormMessage />
+                                  </FormItem>
+                              )}
+                          />
+                      </Card>
+                  ))}
+                </div>
+
+              </TabsContent>
               <TabsContent value="projects" className="space-y-4 pt-4">
                 <FormField
                   control={form.control}
@@ -195,7 +262,7 @@ export default function AdminDashboard() {
                   )}
                 />
                 <div className="space-y-6">
-                  {fields.map((field, index) => (
+                  {projectFields.map((field, index) => (
                     <Card key={field.id} className="p-4">
                       <div className="flex justify-between items-center mb-4">
                         <h4 className="font-semibold">Proyecto {index + 1}</h4>
@@ -203,7 +270,7 @@ export default function AdminDashboard() {
                           type="button"
                           variant="destructive"
                           size="icon"
-                          onClick={() => remove(index)}
+                          onClick={() => removeProject(index)}
                         >
                           <Trash2 className="h-4 w-4" />
                         </Button>
@@ -287,7 +354,7 @@ export default function AdminDashboard() {
                  <Button
                     type="button"
                     variant="outline"
-                    onClick={() => append({ id: `proj_${Date.now()}`, title: '', description: '', image: '', tags: [], link: '' })}
+                    onClick={() => appendProject({ id: `proj_${Date.now()}`, title: '', description: '', image: '', tags: [], link: '' })}
                 >
                     Añadir Proyecto
                 </Button>

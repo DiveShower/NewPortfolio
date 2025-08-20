@@ -87,12 +87,12 @@ export const defaultContent: PortfolioContent = {
             id: 'cat2',
             title: 'Desarrollador',
             items: [
-                { id: 'skill6', name: "Python", icon: "Python" },
-                { id: 'skill7', name: "C#", icon: "CSharp" },
-                { id: 'skill8', name: "SQL", icon: "SQL" },
-                { id: 'skill9', name: "JavaScript", icon: "JavaScript" },
-                { id: 'skill10', name: "HTML", icon: "HTML" },
-                { id: 'skill11', name: "CSS", icon: "CSS" },
+                { id: 'skill6', name: "Python", icon: "CodeXml" },
+                { id: 'skill7', name: "C#", icon: "CodeXml" },
+                { id: 'skill8', name: "SQL", icon: "Database" },
+                { id: 'skill9', name: "JavaScript", icon: "CodeXml" },
+                { id: 'skill10', name: "HTML", icon: "CodeXml" },
+                { id: 'skill11', name: "CSS", icon: "CodeXml" },
             ]
         },
         {
@@ -169,11 +169,14 @@ export const getContent = (): PortfolioContent => {
       if (savedContent) {
         // Basic validation to ensure it's not malformed JSON
         const parsed = JSON.parse(savedContent);
+        if (!parsed.skills || !Array.isArray(parsed.skills.categories)) {
+            parsed.skills = defaultContent.skills;
+        }
         // Quick check for a valid image url
         if (parsed.about && typeof parsed.about.image === 'string' && !parsed.about.image.startsWith('http')) {
             parsed.about.image = defaultContent.about.image;
         }
-        return parsed;
+        return { ...defaultContent, ...parsed };
       }
     } catch (error) {
       console.error("Failed to parse content from localStorage", error);

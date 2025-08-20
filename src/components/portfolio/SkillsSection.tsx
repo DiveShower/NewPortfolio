@@ -35,12 +35,12 @@ const iconMap: Record<string, Component<LucideProps>> = {
   LayoutDashboard,
   Network,
   Server,
-  Python: FileCode,
-  CSharp: FileCode,
+  Python: CodeXml,
+  CSharp: CodeXml,
   SQL: Database,
-  JavaScript: FileCode,
-  HTML: FileCode,
-  CSS: FileCode,
+  JavaScript: CodeXml,
+  HTML: CodeXml,
+  CSS: CodeXml,
   Shapes,
   FunctionSquare,
   MousePointerClick,
@@ -83,6 +83,10 @@ const SkillCategoryCard = ({ category, delay }: { category: SkillCategory, delay
 
 
 export default function SkillsSection({ content }: SkillsSectionProps) {
+  if (!content || !content.categories) {
+    return null;
+  }
+  
   return (
     <section id="skills" className="py-24 sm:py-32 bg-secondary">
       <div className="container mx-auto px-4">
