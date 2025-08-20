@@ -109,7 +109,12 @@ export const getContent = (): PortfolioContent => {
       const savedContent = localStorage.getItem(CONTENT_STORAGE_KEY);
       if (savedContent) {
         // Basic validation to ensure it's not malformed JSON
-        return JSON.parse(savedContent);
+        const parsed = JSON.parse(savedContent);
+        // Quick check for a valid image url
+        if (parsed.about && typeof parsed.about.image === 'string' && !parsed.about.image.startsWith('http')) {
+            parsed.about.image = defaultContent.about.image;
+        }
+        return parsed;
       }
     } catch (error) {
       console.error("Failed to parse content from localStorage", error);
