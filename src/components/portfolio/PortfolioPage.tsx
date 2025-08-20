@@ -7,6 +7,7 @@ import HeroSection from "./HeroSection";
 import AboutSection from "./AboutSection";
 import SkillsSection from "./SkillsSection";
 import ProjectsSection from "./ProjectsSection";
+import TestimonialsSection from "./TestimonialsSection";
 import ContactSection from "./ContactSection";
 import Footer from "./Footer";
 
@@ -47,6 +48,7 @@ export default function PortfolioPage() {
         <AboutSection content={content.about} />
         <SkillsSection content={content.skills} />
         <ProjectsSection content={content.projects} />
+        <TestimonialsSection content={content.testimonials} />
         <ContactSection content={content.contact} />
       </main>
       <Footer />

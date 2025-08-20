@@ -59,6 +59,7 @@ export const PortfolioProvider = ({ children }: { children: ReactNode }) => {
         about: { ...prevContent.about, ...newContent.about },
         projects: { ...prevContent.projects, ...newContent.projects },
         skills: { ...prevContent.skills, ...newContent.skills },
+        testimonials: { ...prevContent.testimonials, ...newContent.testimonials },
         contact: { ...prevContent.contact, ...newContent.contact },
       };
       setContent(updatedContent);

@@ -13,6 +13,19 @@ export type Skill = {
   icon: string; // lucide-icon name
 };
 
+export type SkillCategory = {
+  id: string;
+  title: string;
+  items: Skill[];
+}
+
+export type Testimonial = {
+  id: string;
+  quote: string;
+  name: string;
+  title: string;
+}
+
 export type PortfolioContent = {
   hero: {
     title: string;
@@ -26,11 +39,15 @@ export type PortfolioContent = {
   };
   skills: {
     title: string;
-    items: Skill[];
+    categories: SkillCategory[];
   };
   projects: {
     title: string;
     items: Project[];
+  };
+  testimonials: {
+    title: string;
+    items: Testimonial[];
   };
   contact: {
     title: string;
@@ -50,18 +67,56 @@ export const defaultContent: PortfolioContent = {
       "Soy un desarrollador apasionado con un buen ojo para el diseño y un amor por resolver problemas complejos. Con más de 5 años de experiencia en el campo, he tenido el privilegio de trabajar en una diversa gama de proyectos, desde startups innovadoras hasta soluciones empresariales establecidas.",
     paragraph2:
       "Mi enfoque combina la competencia técnica con una profunda comprensión de los principios de la experiencia del usuario, asegurando que cada producto no solo sea funcional y robusto, sino también intuitivo y agradable de usar. Cuando no estoy programando, me puedes encontrar explorando nuevas tecnologías o contribuyendo a proyectos de código abierto.",
-    image: "https://placehold.co/400x500",
+    image: "https://i.imgur.com/gKj4sE9.png",
   },
   skills: {
     title: "Mis Habilidades",
-    items: [
-      { id: 'skill1', name: "Desarrollo Frontend", icon: "CodeXml" },
-      { id: 'skill2', name: "Desarrollo Backend", icon: "Server" },
-      { id: 'skill3', name: "Bases de Datos", icon: "DatabaseZap" },
-      { id: 'skill4', name: "Diseño UI/UX", icon: "PenTool" },
-      { id: 'skill5', name: "Integración de IA", icon: "BrainCircuit" },
-      { id: 'skill6', name: "Apps Móviles", icon: "Smartphone" },
-    ],
+    categories: [
+        {
+            id: 'cat1',
+            title: 'Análisis de Datos',
+            items: [
+                { id: 'skill1', name: "Análisis de Datos", icon: "AreaChart" },
+                { id: 'skill2', name: "Bases de Datos", icon: "DatabaseZap" },
+                { id: 'skill3', name: "Dashboards", icon: "LayoutDashboard" },
+                { id: 'skill4', name: "Modelado de datos", icon: "Network" },
+                { id: 'skill5', name: "Big Data", icon: "Server" },
+            ]
+        },
+        {
+            id: 'cat2',
+            title: 'Desarrollador',
+            items: [
+                { id: 'skill6', name: "Python", icon: "Python" },
+                { id: 'skill7', name: "C#", icon: "CSharp" },
+                { id: 'skill8', name: "SQL", icon: "SQL" },
+                { id: 'skill9', name: "JavaScript", icon: "JavaScript" },
+                { id: 'skill10', name: "HTML", icon: "HTML" },
+                { id: 'skill11', name: "CSS", icon: "CSS" },
+            ]
+        },
+        {
+            id: 'cat3',
+            title: 'Diseñador',
+            items: [
+                { id: 'skill12', name: "Morfología", icon: "Shapes" },
+                { id: 'skill13', name: "Diseño Funcional", icon: "FunctionSquare" },
+                { id: 'skill14', name: "Usabilidad", icon: "MousePointerClick" },
+                { id: 'skill15', name: "Modelado 3D", icon: "Box" },
+                { id: 'skill16', name: "Photoshop", icon: "Palette" },
+            ]
+        },
+        {
+            id: 'cat4',
+            title: 'Tecnologías',
+            items: [
+                { id: 'skill17', name: "Microsoft Excel", icon: "Table" },
+                { id: 'skill18', name: "Microsoft Power BI", icon: "BarChartBig" },
+                { id: 'skill19', name: "Google Looker Studio", icon: "BarChartBig" },
+                { id: 'skill20', name: "Scrum", icon: "Users" },
+            ]
+        }
+    ]
   },
   projects: {
     title: "Proyectos Destacados",
@@ -94,6 +149,10 @@ export const defaultContent: PortfolioContent = {
         link: "https://example.com",
       },
     ],
+  },
+  testimonials: {
+    title: 'Testimonios',
+    items: []
   },
   contact: {
     title: "Ponte en Contacto",
