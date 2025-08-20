@@ -51,6 +51,13 @@ const contentSchema = z.object({
   }),
 });
 
+// Helper para convertir el array de tags a un string y viceversa
+const transformTags = {
+  toInput: (tags: string[]) => tags.join(", "),
+  fromInput: (tagsString: string) => tagsString.split(',').map(tag => tag.trim()).filter(Boolean),
+};
+
+
 export default function AdminDashboard() {
   const { content, updateContent } = usePortfolio();
   const { logout } = useAuth();
@@ -240,6 +247,25 @@ export default function AdminDashboard() {
                               <FormMessage />
                             </FormItem>
                           )}
+                        />
+                        <FormField
+                            control={form.control}
+                            name={`projects.items.${index}.tags`}
+                            render={({ field }) => (
+                                <FormItem>
+                                <FormLabel>Etiquetas (separadas por comas)</FormLabel>
+                                <FormControl>
+                                    <Input
+                                    {...field}
+                                    value={Array.isArray(field.value) ? transformTags.toInput(field.value) : ''}
+                                    onChange={(e) => {
+                                        field.onChange(transformTags.fromInput(e.target.value));
+                                    }}
+                                    />
+                                </FormControl>
+                                <FormMessage />
+                                </FormItem>
+                            )}
                         />
                          <FormField
                           control={form.control}
