@@ -30,7 +30,7 @@ export default function HeroSection({ content }: HeroSectionProps) {
         <AnimatedElement delay={400} className="mt-10">
           <Button size="lg" asChild className="bg-accent text-accent-foreground hover:bg-accent/90">
             <a href="#contact">
-              Get In Touch
+              Contáctame
               <ArrowDown className="ml-2 h-5 w-5" />
             </a>
           </Button>

@@ -14,19 +14,19 @@ export async function submitContactForm(values: z.infer<typeof contactFormSchema
   if (!validatedFields.success) {
     return {
       success: false,
-      message: "Invalid data provided.",
+      message: "Datos proporcionados no válidos.",
     };
   }
   
-  // In a real application, you would send an email, save to a database, etc.
-  // For this example, we'll just log the data to the server console.
-  console.log("New contact form submission:");
-  console.log("Name:", validatedFields.data.name);
+  // En una aplicación real, enviarías un correo electrónico, guardarías en una base de datos, etc.
+  // Para este ejemplo, solo registraremos los datos en la consola del servidor.
+  console.log("Nuevo envío de formulario de contacto:");
+  console.log("Nombre:", validatedFields.data.name);
   console.log("Email:", validatedFields.data.email);
-  console.log("Message:", validatedFields.data.message);
+  console.log("Mensaje:", validatedFields.data.message);
 
   return {
     success: true,
-    message: "Your message has been sent successfully!",
+    message: "¡Tu mensaje ha sido enviado exitosamente!",
   };
 }

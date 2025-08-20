@@ -25,7 +25,7 @@ export default function LoginForm() {
     e.preventDefault();
     const success = login(password);
     if (!success) {
-      setError("Incorrect password. Please try again.");
+      setError("Contraseña incorrecta. Por favor, inténtalo de nuevo.");
     }
   };
 
@@ -33,15 +33,15 @@ export default function LoginForm() {
     <div className="flex items-center justify-center min-h-screen bg-background">
       <Card className="w-full max-w-sm">
         <CardHeader>
-          <CardTitle className="text-2xl">Admin Access</CardTitle>
+          <CardTitle className="text-2xl">Acceso de Administrador</CardTitle>
           <CardDescription>
-            Enter the password to access the content management panel.
+            Introduce la contraseña para acceder al panel de gestión de contenido.
           </CardDescription>
         </CardHeader>
         <form onSubmit={handleSubmit}>
           <CardContent className="grid gap-4">
             <div className="grid gap-2">
-              <Label htmlFor="password">Password</Label>
+              <Label htmlFor="password">Contraseña</Label>
               <Input
                 id="password"
                 type="password"
@@ -59,7 +59,7 @@ export default function LoginForm() {
           </CardContent>
           <CardFooter>
             <Button className="w-full" type="submit">
-              Unlock
+              Desbloquear
             </Button>
           </CardFooter>
         </form>

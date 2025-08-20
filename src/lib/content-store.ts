@@ -40,55 +40,55 @@ export type PortfolioContent = {
 
 export const defaultContent: PortfolioContent = {
   hero: {
-    title: "Creative Developer & UI/UX Specialist",
+    title: "Desarrollador Creativo y Especialista en UI/UX",
     subtitle:
-      "I design and build beautiful, responsive, and user-centric digital experiences. Let's create something amazing together.",
+      "Diseño y construyo experiencias digitales hermosas, responsivas y centradas en el usuario. Creemos algo increíble juntos.",
   },
   about: {
-    title: "About Me",
+    title: "Sobre Mí",
     paragraph1:
-      "I'm a passionate developer with a keen eye for design and a love for solving complex problems. With over 5 years of experience in the field, I've had the privilege of working on a diverse range of projects, from innovative startups to established enterprise solutions.",
+      "Soy un desarrollador apasionado con un buen ojo para el diseño y un amor por resolver problemas complejos. Con más de 5 años de experiencia en el campo, he tenido el privilegio de trabajar en una diversa gama de proyectos, desde startups innovadoras hasta soluciones empresariales establecidas.",
     paragraph2:
-      "My approach combines technical proficiency with a deep understanding of user experience principles, ensuring that every product is not only functional and robust but also intuitive and delightful to use. When I'm not coding, you can find me exploring new technologies or contributing to open-source projects.",
+      "Mi enfoque combina la competencia técnica con una profunda comprensión de los principios de la experiencia del usuario, asegurando que cada producto no solo sea funcional y robusto, sino también intuitivo y agradable de usar. Cuando no estoy programando, me puedes encontrar explorando nuevas tecnologías o contribuyendo a proyectos de código abierto.",
     image: "https://placehold.co/400x500",
   },
   skills: {
-    title: "My Skills",
+    title: "Mis Habilidades",
     items: [
-      { id: 'skill1', name: "Frontend Dev", icon: "CodeXml" },
-      { id: 'skill2', name: "Backend Dev", icon: "Server" },
-      { id: 'skill3', name: "Databases", icon: "DatabaseZap" },
-      { id: 'skill4', name: "UI/UX Design", icon: "PenTool" },
-      { id: 'skill5', name: "AI Integration", icon: "BrainCircuit" },
-      { id: 'skill6', name: "Mobile Apps", icon: "Smartphone" },
+      { id: 'skill1', name: "Desarrollo Frontend", icon: "CodeXml" },
+      { id: 'skill2', name: "Desarrollo Backend", icon: "Server" },
+      { id: 'skill3', name: "Bases de Datos", icon: "DatabaseZap" },
+      { id: 'skill4', name: "Diseño UI/UX", icon: "PenTool" },
+      { id: 'skill5', name: "Integración de IA", icon: "BrainCircuit" },
+      { id: 'skill6', name: "Apps Móviles", icon: "Smartphone" },
     ],
   },
   projects: {
-    title: "Featured Projects",
+    title: "Proyectos Destacados",
     items: [
       {
         id: "proj1",
-        title: "Project Alpha",
+        title: "Proyecto Alfa",
         description:
-          "An innovative platform for collaborative design, built with Next.js and WebSockets for real-time interaction.",
+          "Una plataforma innovadora para el diseño colaborativo, construida con Next.js y WebSockets para interacción en tiempo real.",
         image: "https://placehold.co/600x400",
         tags: ["React", "Next.js", "TypeScript"],
         link: "https://example.com",
       },
       {
         id: "proj2",
-        title: "E-commerce Hub",
+        title: "Centro de E-commerce",
         description:
-          "A scalable e-commerce solution with a custom CMS and integrated payment gateways for a seamless shopping experience.",
+          "Una solución de comercio electrónico escalable con un CMS personalizado y pasarelas de pago integradas para una experiencia de compra fluida.",
         image: "https://placehold.co/600x400",
         tags: ["Vue.js", "Node.js", "Stripe"],
         link: "https://example.com",
       },
       {
         id: "proj3",
-        title: "DataViz Dashboard",
+        title: "Dashboard de DataViz",
         description:
-          "A powerful data visualization tool that turns complex datasets into interactive and insightful charts and graphs.",
+          "Una potente herramienta de visualización de datos que convierte conjuntos de datos complejos en gráficos y diagramas interactivos e informativos.",
         image: "https://placehold.co/600x400",
         tags: ["D3.js", "Python", "Flask"],
         link: "https://example.com",
@@ -96,8 +96,8 @@ export const defaultContent: PortfolioContent = {
     ],
   },
   contact: {
-    title: "Get In Touch",
-    subtitle: "Have a project in mind or just want to say hello? I'd love to hear from you. Drop me a line below."
+    title: "Ponte en Contacto",
+    subtitle: "¿Tienes un proyecto en mente o solo quieres saludar? Me encantaría saber de ti. Escríbeme a continuación."
   }
 };
 

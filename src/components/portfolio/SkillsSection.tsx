@@ -51,7 +51,7 @@ export default function SkillsSection({ content }: SkillsSectionProps) {
           {content.title}
         </AnimatedElement>
         <AnimatedElement as="p" delay={200} className="max-w-2xl mx-auto text-center text-muted-foreground mb-16">
-          My technical toolbox and areas of expertise.
+          Mi caja de herramientas técnicas y áreas de especialización.
         </AnimatedElement>
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6">
           {content.items.map((skill, index) => (

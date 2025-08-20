@@ -32,7 +32,7 @@ export default function Footer() {
         <div className="flex flex-col sm:flex-row justify-between items-center gap-6">
           <AnimatedElement>
             <p className="text-sm text-primary-foreground/80">
-              © {year} Modern Scrollfolio. All Rights Reserved.
+              © {year} Portafolio Moderno. Todos los Derechos Reservados.
             </p>
           </AnimatedElement>
 

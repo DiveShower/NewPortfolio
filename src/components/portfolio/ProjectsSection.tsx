@@ -45,7 +45,7 @@ const ProjectCard = ({ project, delay }: { project: Project, delay: number }) =>
       <CardFooter className="p-6 pt-0">
         <Button asChild variant="outline">
           <Link href={project.link} target="_blank" rel="noopener noreferrer">
-            View Project
+            Ver Proyecto
             <ArrowUpRight className="ml-2 h-4 w-4" />
           </Link>
         </Button>
@@ -62,7 +62,7 @@ export default function ProjectsSection({ content }: ProjectsSectionProps) {
           {content.title}
         </AnimatedElement>
         <AnimatedElement as="p" delay={200} className="max-w-2xl mx-auto text-center text-muted-foreground mb-16">
-          A selection of my recent work.
+          Una selección de mis trabajos recientes.
         </AnimatedElement>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">

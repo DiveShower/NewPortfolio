@@ -17,7 +17,7 @@ export default function AboutSection({ content }: AboutSectionProps) {
           {content.title}
         </AnimatedElement>
         <AnimatedElement as="div" delay={200} className="max-w-3xl mx-auto text-center text-muted-foreground mb-16">
-          <p>A brief summary of my professional journey and passions.</p>
+          <p>Un breve resumen de mi trayectoria profesional y mis pasiones.</p>
         </AnimatedElement>
 
         <Card className="overflow-hidden">
@@ -25,7 +25,7 @@ export default function AboutSection({ content }: AboutSectionProps) {
                 <AnimatedElement as="div" className="md:col-span-2">
                     <Image
                         src={content.image}
-                        alt="Portrait of the site owner"
+                        alt="Retrato del propietario del sitio"
                         width={400}
                         height={500}
                         className="object-cover w-full h-[400px] md:h-[500px]"

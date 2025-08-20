@@ -8,10 +8,10 @@ import { useIsMobile } from "@/hooks/use-mobile";
 import React, { useEffect, useState } from "react";
 
 const navLinks = [
-  { name: "About", href: "#about" },
-  { name: "Skills", href: "#skills" },
-  { name: "Projects", href: "#projects" },
-  { name: "Contact", href: "#contact" },
+  { name: "Sobre Mí", href: "#about" },
+  { name: "Habilidades", href: "#skills" },
+  { name: "Proyectos", href: "#projects" },
+  { name: "Contacto", href: "#contact" },
 ];
 
 export default function Header() {
@@ -52,7 +52,7 @@ export default function Header() {
         <div className="flex h-16 items-center justify-between">
           <Link href="/" className="flex items-center gap-2 font-bold text-lg font-headline">
               <Code2 className="h-6 w-6 text-accent" />
-              Modern Scrollfolio
+              Portafolio Moderno
           </Link>
 
           {isMobile ? (

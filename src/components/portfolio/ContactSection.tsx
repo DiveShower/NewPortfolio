@@ -23,13 +23,13 @@ import { Send } from "lucide-react";
 
 const formSchema = z.object({
   name: z.string().min(2, {
-    message: "Name must be at least 2 characters.",
+    message: "El nombre debe tener al menos 2 caracteres.",
   }),
   email: z.string().email({
-    message: "Please enter a valid email address.",
+    message: "Por favor, introduce una dirección de correo electrónico válida.",
   }),
   message: z.string().min(10, {
-    message: "Message must be at least 10 characters.",
+    message: "El mensaje debe tener al menos 10 caracteres.",
   }),
 });
 
@@ -54,15 +54,15 @@ export default function ContactSection({ content }: ContactSectionProps) {
 
     if (result.success) {
       toast({
-        title: "Message Sent!",
-        description: "Thank you for reaching out. I'll get back to you soon.",
+        title: "¡Mensaje Enviado!",
+        description: "Gracias por contactarme. Te responderé pronto.",
       });
       form.reset();
     } else {
       toast({
         variant: "destructive",
-        title: "Uh oh! Something went wrong.",
-        description: result.message || "There was a problem with your request.",
+        title: "¡Uy! Algo salió mal.",
+        description: result.message || "Hubo un problema con tu solicitud.",
       });
     }
   }
@@ -91,7 +91,7 @@ export default function ContactSection({ content }: ContactSectionProps) {
                       name="name"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>Your Name</FormLabel>
+                          <FormLabel>Tu Nombre</FormLabel>
                           <FormControl>
                             <Input placeholder="John Doe" {...field} />
                           </FormControl>
@@ -104,7 +104,7 @@ export default function ContactSection({ content }: ContactSectionProps) {
                       name="email"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>Your Email</FormLabel>
+                          <FormLabel>Tu Correo Electrónico</FormLabel>
                           <FormControl>
                             <Input
                               placeholder="john.doe@example.com"
@@ -121,10 +121,10 @@ export default function ContactSection({ content }: ContactSectionProps) {
                     name="message"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Message</FormLabel>
+                        <FormLabel>Mensaje</FormLabel>
                         <FormControl>
                           <Textarea
-                            placeholder="Tell me how I can help you."
+                            placeholder="Dime cómo puedo ayudarte."
                             className="min-h-[150px]"
                             {...field}
                           />
@@ -134,7 +134,7 @@ export default function ContactSection({ content }: ContactSectionProps) {
                     )}
                   />
                   <Button type="submit" className="w-full" disabled={form.formState.isSubmitting}>
-                    {form.formState.isSubmitting ? 'Sending...' : 'Send Message'}
+                    {form.formState.isSubmitting ? 'Enviando...' : 'Enviar Mensaje'}
                     <Send className="ml-2 h-4 w-4"/>
                   </Button>
                 </form>
