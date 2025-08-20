@@ -34,11 +34,6 @@ export default function Header() {
           <a href={link.href}>{link.name}</a>
         </Button>
       ))}
-       <Link href="/admin" passHref>
-          <Button variant="outline" className="border-accent text-accent-foreground hover:bg-accent hover:text-accent-foreground">
-            Admin
-          </Button>
-        </Link>
     </>
   );
 
