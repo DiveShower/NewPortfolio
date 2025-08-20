@@ -1,3 +1,10 @@
+import PortfolioPage from "@/components/portfolio/PortfolioPage";
+import { PortfolioProvider } from "@/contexts/PortfolioContext";
+
 export default function Home() {
-  return <></>;
+  return (
+    <PortfolioProvider>
+      <PortfolioPage />
+    </PortfolioProvider>
+  );
 }
