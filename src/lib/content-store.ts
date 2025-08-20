@@ -1,3 +1,4 @@
+
 export type Project = {
   id: string;
   title: string;
@@ -156,7 +157,7 @@ export const defaultContent: PortfolioContent = {
   },
   contact: {
     title: "Ponte en Contacto",
-    subtitle: "¿Tienes un proyecto en mente o solo quieres saludar? Me encantaría saber de ti. Escríbeme a continuación."
+    subtitle: "Me encantaría saber de vos. Escríbeme a continuación."
   }
 };
 
