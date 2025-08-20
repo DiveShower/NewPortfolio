@@ -68,7 +68,7 @@ export const defaultContent: PortfolioContent = {
       "Soy un desarrollador apasionado con un buen ojo para el diseño y un amor por resolver problemas complejos. Con más de 5 años de experiencia en el campo, he tenido el privilegio de trabajar en una diversa gama de proyectos, desde startups innovadoras hasta soluciones empresariales establecidas.",
     paragraph2:
       "Mi enfoque combina la competencia técnica con una profunda comprensión de los principios de la experiencia del usuario, asegurando que cada producto no solo sea funcional y robusto, sino también intuitivo y agradable de usar. Cuando no estoy programando, me puedes encontrar explorando nuevas tecnologías o contribuyendo a proyectos de código abierto.",
-    image: "https://i.imgur.com/gKj4sE9.png",
+    image: "https://placehold.co/600x400.png",
   },
   skills: {
     title: "Mis Habilidades",
@@ -115,6 +115,7 @@ export const defaultContent: PortfolioContent = {
                 { id: 'skill18', name: "Microsoft Power BI", icon: "BarChartBig" },
                 { id: 'skill19', name: "Google Looker Studio", icon: "BarChartBig" },
                 { id: 'skill20', name: "Scrum", icon: "Users" },
+                { id: 'skill21', name: "DBeaver", icon: "Database" },
             ]
         }
     ]
@@ -157,7 +158,7 @@ export const defaultContent: PortfolioContent = {
   },
   contact: {
     title: "Ponte en Contacto",
-    subtitle: "Me encantaría saber de vos. Escríbeme a continuación."
+    subtitle: "¿Tenés un proyecto en mente? Me encantaría saber de vos. Escribime a continuación"
   }
 };
 
