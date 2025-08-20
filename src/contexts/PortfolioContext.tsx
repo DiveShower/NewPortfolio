@@ -6,6 +6,7 @@ import {
   useState,
   useEffect,
   ReactNode,
+  useCallback,
 } from "react";
 import {
   PortfolioContent,
@@ -13,10 +14,12 @@ import {
   setContent,
   defaultContent,
 } from "@/lib/content-store";
+import { onSnapshot, doc } from "firebase/firestore";
+import { db } from "@/lib/firebase-config";
 
 interface PortfolioContextType {
   content: PortfolioContent;
-  updateContent: (newContent: Partial<PortfolioContent>) => void;
+  updateContent: (newContent: Partial<PortfolioContent>) => Promise<void>;
   isLoading: boolean;
 }
 
@@ -30,45 +33,52 @@ export const PortfolioProvider = ({ children }: { children: ReactNode }) => {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    const loadContent = () => {
-      setContentState(getContent());
-      setIsLoading(false);
-    };
+    setIsLoading(true);
+    const contentDocRef = doc(db, "portfolio", "main-content");
 
-    loadContent();
+    // Use onSnapshot for real-time updates
+    const unsubscribe = onSnapshot(contentDocRef, async (doc) => {
+        try {
+            const newContent = await getContent();
+            setContentState(newContent);
+        } catch (error) {
+            console.error("Failed to process snapshot", error);
+        } finally {
+            setIsLoading(false);
+        }
+    }, (error) => {
+        console.error("Error with Firestore listener:", error);
+        setIsLoading(false);
+    });
 
-    // The native 'storage' event is fired in other tabs when localStorage is changed.
-    const handleStorageChange = (event: StorageEvent) => {
-      // We only need to react if the key we care about changed.
-      if (event.key === "portfolio-content") {
-        loadContent();
-      }
-    };
-
-    window.addEventListener("storage", handleStorageChange);
-
-    return () => {
-      window.removeEventListener("storage", handleStorageChange);
-    };
+    return () => unsubscribe();
   }, []);
 
-  const updateContent = (newContent: Partial<PortfolioContent>) => {
-    setContentState((prevContent) => {
-      // Simple deep merge for one level of nesting
-      const updatedContent: PortfolioContent = {
-        ...prevContent,
-        ...newContent,
-        hero: { ...prevContent.hero, ...newContent.hero },
-        about: { ...prevContent.about, ...newContent.about },
-        projects: { ...prevContent.projects, ...newContent.projects },
-        skills: { ...prevContent.skills, ...newContent.skills },
-        testimonials: { ...prevContent.testimonials, ...newContent.testimonials },
-        contact: { ...prevContent.contact, ...newContent.contact },
-      };
-      setContent(updatedContent);
-      return updatedContent;
-    });
-  };
+  const updateContent = useCallback(async (newContent: Partial<PortfolioContent>) => {
+    const currentContent = content;
+    // Optimistic update
+    const updatedContent: PortfolioContent = {
+      ...currentContent,
+      ...newContent,
+      hero: { ...currentContent.hero, ...newContent.hero },
+      about: { ...currentContent.about, ...newContent.about },
+      projects: { ...currentContent.projects, ...newContent.projects },
+      skills: { ...currentContent.skills, ...newContent.skills },
+      testimonials: { ...currentContent.testimonials, ...newContent.testimonials },
+      contact: { ...currentContent.contact, ...newContent.contact },
+    };
+    setContentState(updatedContent);
+
+    try {
+      await setContent(updatedContent);
+    } catch (error) {
+        // If update fails, revert to previous state
+        console.error("Update failed, reverting:", error);
+        setContentState(currentContent);
+        // Optionally show an error to the user
+    }
+  }, [content]);
+
 
   return (
     <PortfolioContext.Provider value={{ content, updateContent, isLoading }}>

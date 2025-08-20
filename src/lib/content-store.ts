@@ -1,3 +1,5 @@
+import { doc, getDoc, setDoc } from "firebase/firestore";
+import { db } from "./firebase-config";
 
 export type Project = {
   id: string;
@@ -162,39 +164,47 @@ export const defaultContent: PortfolioContent = {
   }
 };
 
-const CONTENT_STORAGE_KEY = "portfolio-content";
+const CONTENT_DOCUMENT_ID = "main-content";
+const CONTENT_COLLECTION_ID = "portfolio";
 
-export const getContent = (): PortfolioContent => {
-  if (typeof window !== "undefined") {
+
+export const getContent = async (): Promise<PortfolioContent> => {
     try {
-      const savedContent = localStorage.getItem(CONTENT_STORAGE_KEY);
-      if (savedContent) {
-        // Basic validation to ensure it's not malformed JSON
-        const parsed = JSON.parse(savedContent);
-        if (!parsed.skills || !Array.isArray(parsed.skills.categories)) {
-            parsed.skills = defaultContent.skills;
+        const contentDocRef = doc(db, CONTENT_COLLECTION_ID, CONTENT_DOCUMENT_ID);
+        const contentSnap = await getDoc(contentDocRef);
+
+        if (contentSnap.exists()) {
+            // Merge with default content to ensure all fields are present
+            const dbContent = contentSnap.data() as Partial<PortfolioContent>;
+            return {
+                ...defaultContent,
+                ...dbContent,
+                hero: { ...defaultContent.hero, ...dbContent.hero },
+                about: { ...defaultContent.about, ...dbContent.about },
+                skills: { ...defaultContent.skills, ...dbContent.skills },
+                projects: { ...defaultContent.projects, ...dbContent.projects },
+                testimonials: { ...defaultContent.testimonials, ...dbContent.testimonials },
+                contact: { ...defaultContent.contact, ...dbContent.contact },
+            };
+        } else {
+            // If no content exists in Firestore, set it to the default content.
+            await setDoc(contentDocRef, defaultContent);
+            return defaultContent;
         }
-        // Quick check for a valid image url
-        if (parsed.about && typeof parsed.about.image === 'string' && !parsed.about.image.startsWith('http')) {
-            parsed.about.image = defaultContent.about.image;
-        }
-        return { ...defaultContent, ...parsed };
-      }
     } catch (error) {
-      console.error("Failed to parse content from localStorage", error);
-      // Fallback to default content
-      return defaultContent;
+        console.error("Error fetching content from Firestore:", error);
+        // Fallback to default content in case of error
+        return defaultContent;
     }
-  }
-  return defaultContent;
 };
 
-export const setContent = (content: PortfolioContent) => {
-  if (typeof window !== "undefined") {
+export const setContent = async (content: PortfolioContent): Promise<void> => {
     try {
-      localStorage.setItem(CONTENT_STORAGE_KEY, JSON.stringify(content));
+        const contentDocRef = doc(db, CONTENT_COLLECTION_ID, CONTENT_DOCUMENT_ID);
+        await setDoc(contentDocRef, content, { merge: true });
     } catch (error) {
-        console.error("Failed to set content in localStorage", error);
+        console.error("Failed to set content in Firestore", error);
+        // Optionally re-throw or handle the error as needed
+        throw error;
     }
-  }
 };

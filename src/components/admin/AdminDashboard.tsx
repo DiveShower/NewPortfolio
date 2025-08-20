@@ -24,6 +24,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Trash2 } from "lucide-react";
+import { useEffect } from "react";
 
 const skillSchema = z.object({
   id: z.string(),
@@ -69,7 +70,7 @@ const contentSchema = z.object({
 
 // Helper para convertir el array de tags a un string y viceversa
 const transformTags = {
-  toInput: (tags: string[]) => tags.join(", "),
+  toInput: (tags: string[]) => (tags || []).join(", "),
   fromInput: (tagsString: string) => tagsString.split(',').map(tag => tag.trim()).filter(Boolean),
 };
 
@@ -80,13 +81,12 @@ export default function AdminDashboard() {
 
   const form = useForm<z.infer<typeof contentSchema>>({
     resolver: zodResolver(contentSchema),
-    values: {
-      hero: content.hero,
-      about: content.about,
-      skills: content.skills,
-      projects: content.projects,
-    },
+    defaultValues: content,
   });
+
+  useEffect(() => {
+    form.reset(content);
+  }, [content, form]);
 
   const { fields: projectFields, append: appendProject, remove: removeProject } = useFieldArray({
     control: form.control,
@@ -98,8 +98,8 @@ export default function AdminDashboard() {
       name: "skills.categories"
   });
 
-  const onSubmit = (data: z.infer<typeof contentSchema>) => {
-    updateContent(data);
+  const onSubmit = async (data: z.infer<typeof contentSchema>) => {
+    await updateContent(data);
     alert("Contenido actualizado exitosamente!");
   };
 
@@ -324,7 +324,7 @@ export default function AdminDashboard() {
                                 <FormControl>
                                     <Input
                                     {...field}
-                                    value={Array.isArray(field.value) ? transformTags.toInput(field.value) : ''}
+                                    value={transformTags.toInput(field.value)}
                                     onChange={(e) => {
                                         field.onChange(transformTags.fromInput(e.target.value));
                                     }}
@@ -361,7 +361,9 @@ export default function AdminDashboard() {
               </TabsContent>
             </Tabs>
             <div className="mt-8 flex justify-end">
-              <Button type="submit">Guardar Cambios</Button>
+              <Button type="submit" disabled={form.formState.isSubmitting}>
+                {form.formState.isSubmitting ? "Guardando..." : "Guardar Cambios"}
+              </Button>
             </div>
           </form>
         </Form>
