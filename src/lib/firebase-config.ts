@@ -4,12 +4,12 @@ import { getFirestore } from "firebase/firestore";
 
 // IMPORTANT: Replace this with your actual Firebase config
 const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_AUTH_DOMAIN",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_STORAGE_BUCKET",
-  messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
-  appId: "YOUR_APP_ID"
+  "projectId": "padillaflportfolio",
+  "appId": "1:1007034787096:web:c8b9f2880a82f41061aa6d",
+  "storageBucket": "padillaflportfolio.firebasestorage.app",
+  "apiKey": "AIzaSyBlFprqnhnsvLCGbvN4Nkptdct4uzFvJek",
+  "authDomain": "padillaflportfolio.firebaseapp.com",
+  "messagingSenderId": "1007034787096"
 };
 
 // Initialize Firebase
