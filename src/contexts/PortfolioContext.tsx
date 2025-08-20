@@ -67,15 +67,17 @@ export const PortfolioProvider = ({ children }: { children: ReactNode }) => {
       testimonials: { ...currentContent.testimonials, ...newContent.testimonials },
       contact: { ...currentContent.contact, ...newContent.contact },
     };
-    setContentState(updatedContent);
+    
+    // We don't need to optimistically update the state anymore because
+    // onSnapshot will take care of updating the state when the data changes in Firestore.
+    // setContentState(updatedContent);
 
     try {
       await setContent(updatedContent);
     } catch (error) {
-        // If update fails, revert to previous state
-        console.error("Update failed, reverting:", error);
-        setContentState(currentContent);
-        // Optionally show an error to the user
+        // If update fails, the state won't have changed, so no need to revert.
+        console.error("Update failed:", error);
+        // Optionally show an error to the user via toast
     }
   }, [content]);
 

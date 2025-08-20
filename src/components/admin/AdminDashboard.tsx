@@ -10,7 +10,7 @@ import {
   TabsList,
   TabsTrigger,
 } from "@/components/ui/tabs";
-import { useForm, useFieldArray, FormProvider } from "react-hook-form";
+import { useForm, useFieldArray } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import {
@@ -25,6 +25,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Trash2 } from "lucide-react";
 import { useEffect } from "react";
+import { useToast } from "@/hooks/use-toast";
 
 const skillSchema = z.object({
   id: z.string(),
@@ -66,6 +67,19 @@ const contentSchema = z.object({
     title: z.string().min(1, "El título es obligatorio"),
     items: z.array(projectSchema),
   }),
+  contact: z.object({
+      title: z.string().min(1, "El título es obligatorio"),
+      subtitle: z.string().min(1, "El subtítulo es obligatorio"),
+  }),
+  testimonials: z.object({
+      title: z.string().min(1, "El título es obligatorio"),
+      items: z.array(z.object({
+          id: z.string(),
+          quote: z.string().min(1, "La cita es obligatoria"),
+          name: z.string().min(1, "El nombre es obligatorio"),
+          title: z.string().min(1, "El título es obligatorio"),
+      }))
+  })
 });
 
 // Helper para convertir el array de tags a un string y viceversa
@@ -78,6 +92,7 @@ const transformTags = {
 export default function AdminDashboard() {
   const { content, updateContent } = usePortfolio();
   const { logout } = useAuth();
+  const { toast } = useToast();
 
   const form = useForm<z.infer<typeof contentSchema>>({
     resolver: zodResolver(contentSchema),
@@ -85,6 +100,7 @@ export default function AdminDashboard() {
   });
 
   useEffect(() => {
+    // Reset the form with the new content from context whenever it changes
     form.reset(content);
   }, [content, form]);
 
@@ -99,8 +115,19 @@ export default function AdminDashboard() {
   });
 
   const onSubmit = async (data: z.infer<typeof contentSchema>) => {
-    await updateContent(data);
-    alert("Contenido actualizado exitosamente!");
+    try {
+        await updateContent(data);
+        toast({
+            title: "¡Éxito!",
+            description: "Contenido actualizado correctamente.",
+        });
+    } catch (error) {
+        toast({
+            variant: "destructive",
+            title: "Error",
+            description: "No se pudo guardar el contenido. Inténtalo de nuevo.",
+        });
+    }
   };
 
   return (
