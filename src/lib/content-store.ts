@@ -193,8 +193,6 @@ export const setContent = (content: PortfolioContent) => {
   if (typeof window !== "undefined") {
     try {
       localStorage.setItem(CONTENT_STORAGE_KEY, JSON.stringify(content));
-      // Dispatch a storage event to notify other tabs/windows of the change.
-      window.dispatchEvent(new Event("storage"));
     } catch (error) {
         console.error("Failed to set content in localStorage", error);
     }

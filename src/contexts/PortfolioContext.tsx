@@ -37,9 +37,12 @@ export const PortfolioProvider = ({ children }: { children: ReactNode }) => {
 
     loadContent();
 
-    // Custom event to listen for storage changes from other tabs/windows
-    const handleStorageChange = () => {
+    // The native 'storage' event is fired in other tabs when localStorage is changed.
+    const handleStorageChange = (event: StorageEvent) => {
+      // We only need to react if the key we care about changed.
+      if (event.key === "portfolio-content") {
         loadContent();
+      }
     };
 
     window.addEventListener("storage", handleStorageChange);
