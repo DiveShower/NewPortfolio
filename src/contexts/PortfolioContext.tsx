@@ -36,18 +36,30 @@ export const PortfolioProvider = ({ children }: { children: ReactNode }) => {
     setIsLoading(true);
     const contentDocRef = doc(db, "portfolio", "main-content");
 
-    // Use onSnapshot for real-time updates
-    const unsubscribe = onSnapshot(contentDocRef, async (doc) => {
-        try {
-            const newContent = await getContent();
+    const unsubscribe = onSnapshot(contentDocRef, (doc) => {
+        if (doc.exists()) {
+            const dbContent = doc.data() as Partial<PortfolioContent>;
+             const newContent = {
+                ...defaultContent,
+                ...dbContent,
+                hero: { ...defaultContent.hero, ...dbContent.hero },
+                about: { ...defaultContent.about, ...dbContent.about },
+                skills: { ...defaultContent.skills, ...dbContent.skills },
+                projects: { ...defaultContent.projects, ...dbContent.projects },
+                testimonials: { ...defaultContent.testimonials, ...dbContent.testimonials },
+                contact: { ...defaultContent.contact, ...dbContent.contact },
+            };
             setContentState(newContent);
-        } catch (error) {
-            console.error("Failed to process snapshot", error);
-        } finally {
-            setIsLoading(false);
+        } else {
+            // Document doesn't exist, maybe set default content in DB
+            setContent(defaultContent);
+            setContentState(defaultContent);
         }
+        setIsLoading(false);
     }, (error) => {
         console.error("Error with Firestore listener:", error);
+        // Fallback to local default content on error
+        setContentState(defaultContent);
         setIsLoading(false);
     });
 
@@ -55,31 +67,18 @@ export const PortfolioProvider = ({ children }: { children: ReactNode }) => {
   }, []);
 
   const updateContent = useCallback(async (newContent: Partial<PortfolioContent>) => {
-    const currentContent = content;
-    // Optimistic update
-    const updatedContent: PortfolioContent = {
-      ...currentContent,
-      ...newContent,
-      hero: { ...currentContent.hero, ...newContent.hero },
-      about: { ...currentContent.about, ...newContent.about },
-      projects: { ...currentContent.projects, ...newContent.projects },
-      skills: { ...currentContent.skills, ...newContent.skills },
-      testimonials: { ...currentContent.testimonials, ...newContent.testimonials },
-      contact: { ...currentContent.contact, ...newContent.contact },
-    };
-    
     // We don't need to optimistically update the state anymore because
     // onSnapshot will take care of updating the state when the data changes in Firestore.
-    // setContentState(updatedContent);
-
     try {
-      await setContent(updatedContent);
+      const contentDocRef = doc(db, "portfolio", "main-content");
+      // Use set with merge:true to update or create the document.
+      await setContent(newContent);
     } catch (error) {
-        // If update fails, the state won't have changed, so no need to revert.
         console.error("Update failed:", error);
         // Optionally show an error to the user via toast
+        throw error;
     }
-  }, [content]);
+  }, []);
 
 
   return (

@@ -198,7 +198,7 @@ export const getContent = async (): Promise<PortfolioContent> => {
     }
 };
 
-export const setContent = async (content: PortfolioContent): Promise<void> => {
+export const setContent = async (content: Partial<PortfolioContent>): Promise<void> => {
     try {
         const contentDocRef = doc(db, CONTENT_COLLECTION_ID, CONTENT_DOCUMENT_ID);
         await setDoc(contentDocRef, content, { merge: true });
