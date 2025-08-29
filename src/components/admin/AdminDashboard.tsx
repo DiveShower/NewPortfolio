@@ -273,6 +273,13 @@ export default function AdminDashboard() {
                           />
                       </Card>
                   ))}
+                   <Button
+                    type="button"
+                    variant="outline"
+                    onClick={() => appendSkillCategory({ id: `cat_${Date.now()}`, title: '', items: [] })}
+                    >
+                        Añadir Categoría de Habilidad
+                    </Button>
                 </div>
 
               </TabsContent>
@@ -400,3 +407,5 @@ export default function AdminDashboard() {
     </Card>
   );
 }
+
+    
