@@ -1,7 +1,9 @@
-
 "use server";
 
 import * as z from "zod";
+import { doc, getDoc, setDoc } from "firebase/firestore";
+import { db } from "./firebase-config";
+import { PortfolioContent, defaultContent } from "./content-store";
 
 const contactFormSchema = z.object({
   name: z.string().min(2),
@@ -36,3 +38,44 @@ export async function submitContactForm(values: z.infer<typeof contactFormSchema
     message: "¡Tu mensaje ha sido enviado exitosamente!",
   };
 }
+
+
+const CONTENT_DOCUMENT_ID = "main-content";
+const CONTENT_COLLECTION_ID = "portfolio";
+
+export const getPortfolioContent = async (): Promise<PortfolioContent> => {
+    try {
+        const contentDocRef = doc(db, CONTENT_COLLECTION_ID, CONTENT_DOCUMENT_ID);
+        const contentSnap = await getDoc(contentDocRef);
+
+        if (contentSnap.exists()) {
+            const dbContent = contentSnap.data() as Partial<PortfolioContent>;
+            return {
+                ...defaultContent,
+                ...dbContent,
+                hero: { ...defaultContent.hero, ...dbContent.hero },
+                about: { ...defaultContent.about, ...dbContent.about },
+                skills: { ...defaultContent.skills, ...dbContent.skills },
+                projects: { ...defaultContent.projects, ...dbContent.projects },
+                testimonials: { ...defaultContent.testimonials, ...dbContent.testimonials },
+                contact: { ...defaultContent.contact, ...dbContent.contact },
+            };
+        } else {
+            await setDoc(contentDocRef, defaultContent);
+            return defaultContent;
+        }
+    } catch (error) {
+        console.error("Error fetching content from Firestore:", error);
+        return defaultContent;
+    }
+};
+
+export const setContent = async (content: Partial<PortfolioContent>): Promise<void> => {
+    try {
+        const contentDocRef = doc(db, CONTENT_COLLECTION_ID, CONTENT_DOCUMENT_ID);
+        await setDoc(contentDocRef, content, { merge: true });
+    } catch (error) {
+        console.error("Failed to set content in Firestore", error);
+        throw error;
+    }
+};

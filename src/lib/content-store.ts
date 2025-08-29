@@ -1,6 +1,3 @@
-import { doc, getDoc, setDoc } from "firebase/firestore";
-import { db } from "./firebase-config";
-
 export type Project = {
   id: string;
   title: string;
@@ -162,49 +159,4 @@ export const defaultContent: PortfolioContent = {
     title: "Ponte en Contacto",
     subtitle: "¿Tenés un proyecto en mente? Me encantaría saber de vos. Escribime a continuación"
   }
-};
-
-const CONTENT_DOCUMENT_ID = "main-content";
-const CONTENT_COLLECTION_ID = "portfolio";
-
-
-export const getContent = async (): Promise<PortfolioContent> => {
-    try {
-        const contentDocRef = doc(db, CONTENT_COLLECTION_ID, CONTENT_DOCUMENT_ID);
-        const contentSnap = await getDoc(contentDocRef);
-
-        if (contentSnap.exists()) {
-            // Merge with default content to ensure all fields are present
-            const dbContent = contentSnap.data() as Partial<PortfolioContent>;
-            return {
-                ...defaultContent,
-                ...dbContent,
-                hero: { ...defaultContent.hero, ...dbContent.hero },
-                about: { ...defaultContent.about, ...dbContent.about },
-                skills: { ...defaultContent.skills, ...dbContent.skills },
-                projects: { ...defaultContent.projects, ...dbContent.projects },
-                testimonials: { ...defaultContent.testimonials, ...dbContent.testimonials },
-                contact: { ...defaultContent.contact, ...dbContent.contact },
-            };
-        } else {
-            // If no content exists in Firestore, set it to the default content.
-            await setDoc(contentDocRef, defaultContent);
-            return defaultContent;
-        }
-    } catch (error) {
-        console.error("Error fetching content from Firestore:", error);
-        // Fallback to default content in case of error
-        return defaultContent;
-    }
-};
-
-export const setContent = async (content: Partial<PortfolioContent>): Promise<void> => {
-    try {
-        const contentDocRef = doc(db, CONTENT_COLLECTION_ID, CONTENT_DOCUMENT_ID);
-        await setDoc(contentDocRef, content, { merge: true });
-    } catch (error) {
-        console.error("Failed to set content in Firestore", error);
-        // Optionally re-throw or handle the error as needed
-        throw error;
-    }
 };

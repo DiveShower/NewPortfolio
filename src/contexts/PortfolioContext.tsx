@@ -10,11 +10,9 @@ import {
 } from "react";
 import {
   PortfolioContent,
-  setContent,
   defaultContent,
 } from "@/lib/content-store";
-import { onSnapshot, doc, getDoc } from "firebase/firestore";
-import { db } from "@/lib/firebase-config";
+import { getPortfolioContent, setContent } from "@/lib/actions";
 
 interface PortfolioContextType {
   content: PortfolioContent;
@@ -32,52 +30,27 @@ export const PortfolioProvider = ({ children }: { children: ReactNode }) => {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    setIsLoading(true);
-    const contentDocRef = doc(db, "portfolio", "main-content");
-
-    const unsubscribe = onSnapshot(
-      contentDocRef,
-      (docSnapshot) => {
-        if (docSnapshot.exists()) {
-          // If document exists, merge with defaults to ensure all keys are present
-          const dbContent = docSnapshot.data() as Partial<PortfolioContent>;
-          const newContent = {
-            ...defaultContent,
-            ...dbContent,
-            hero: { ...defaultContent.hero, ...dbContent.hero },
-            about: { ...defaultContent.about, ...dbContent.about },
-            skills: { ...defaultContent.skills, ...dbContent.skills },
-            projects: { ...defaultContent.projects, ...dbContent.projects },
-            testimonials: {
-              ...defaultContent.testimonials,
-              ...dbContent.testimonials,
-            },
-            contact: { ...defaultContent.contact, ...dbContent.contact },
-          };
-          setContentState(newContent);
-        } else {
-          // Document doesn't exist, create it with default content
-          console.log("No content found in Firestore, setting default content.");
-          setContent(defaultContent).then(() => {
-            setContentState(defaultContent);
-          });
-        }
-        setIsLoading(false);
-      },
-      (error) => {
-        console.error("Error with Firestore listener:", error);
-        // Fallback to local default content on error
-        setContentState(defaultContent);
+    const fetchContent = async () => {
+      setIsLoading(true);
+      try {
+        const portfolioContent = await getPortfolioContent();
+        setContentState(portfolioContent);
+      } catch (error) {
+        console.error("Error fetching portfolio content:", error);
+        setContentState(defaultContent); // Fallback to default
+      } finally {
         setIsLoading(false);
       }
-    );
+    };
 
-    return () => unsubscribe();
+    fetchContent();
   }, []);
 
   const updateContent = useCallback(async (newContent: PortfolioContent) => {
     try {
       await setContent(newContent);
+      // Optimistically update state
+      setContentState(prevContent => ({...prevContent, ...newContent}));
     } catch (error) {
         console.error("Update failed:", error);
         throw error;
