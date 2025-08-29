@@ -1,18 +1,13 @@
 'use client';
-import { initializeApp, getApps, getApp } from "firebase/app";
+import { initializeApp, getApps, getApp, FirebaseOptions } from "firebase/app";
 import { getFirestore } from "firebase/firestore";
+import { firebaseConfigBase } from "./firebase-config-base";
 
-// IMPORTANT: Replace this with your actual Firebase config
-const firebaseConfig = {
-  "projectId": "padillaflportfolio",
-  "storageBucket": "padillaflportfolio.firebasestorage.app",
-  "apiKey": "AIzaSyBlFprqnhnsvLCGbvN4Nkptdct4uzFvJek",
-  "authDomain": "padillaflportfolio.firebaseapp.com",
-  "messagingSenderId": "1007034787096",
-  "appId": "1:1007034787096:web:c8b9f2880a82f41061aa6d"
-};
-// Initialize Firebase
-const app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
+// Initialize Firebase for the client
+const app = !getApps().length ? initializeApp(firebaseConfigBase) : getApp();
 const db = getFirestore(app);
+
+// Export the base config as firebaseConfig for any client-side usage that might need it
+export const firebaseConfig = firebaseConfigBase;
 
 export { app, db };

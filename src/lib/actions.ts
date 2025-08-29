@@ -2,7 +2,7 @@
 
 import * as z from "zod";
 import { doc, getDoc, setDoc } from "firebase/firestore";
-import { db } from "./firebase-config";
+import { db } from "./firebase-server-config"; // Use server config
 import { PortfolioContent, defaultContent } from "./content-store";
 
 const contactFormSchema = z.object({
@@ -21,8 +21,6 @@ export async function submitContactForm(values: z.infer<typeof contactFormSchema
     };
   }
   
-  // En una aplicación real, usarías un servicio de correo electrónico (como SendGrid, Resend, etc.)
-  // para enviar el correo. Aquí, simulamos el proceso registrando en la consola.
   const recipientEmail = "facu_padilla@hotmail.com";
 
   console.log("Nuevo envío de formulario de contacto:");
@@ -44,33 +42,37 @@ const CONTENT_DOCUMENT_ID = "main-content";
 const CONTENT_COLLECTION_ID = "portfolio";
 
 export const getPortfolioContent = async (): Promise<PortfolioContent> => {
+    const contentDocRef = doc(db, CONTENT_COLLECTION_ID, CONTENT_DOCUMENT_ID);
     try {
-        const contentDocRef = doc(db, CONTENT_COLLECTION_ID, CONTENT_DOCUMENT_ID);
-        const contentSnap = await getDoc(contentDocRef);
+        let contentSnap = await getDoc(contentDocRef);
 
-        if (contentSnap.exists()) {
-            const dbContent = contentSnap.data() as Partial<PortfolioContent>;
-            return {
-                ...defaultContent,
-                ...dbContent,
-                hero: { ...defaultContent.hero, ...dbContent.hero },
-                about: { ...defaultContent.about, ...dbContent.about },
-                skills: { ...defaultContent.skills, ...dbContent.skills },
-                projects: { ...defaultContent.projects, ...dbContent.projects },
-                testimonials: { ...defaultContent.testimonials, ...dbContent.testimonials },
-                contact: { ...defaultContent.contact, ...dbContent.contact },
-            };
-        } else {
+        if (!contentSnap.exists()) {
+            console.log("No content found, creating default content document.");
             await setDoc(contentDocRef, defaultContent);
-            return defaultContent;
+            contentSnap = await getDoc(contentDocRef); // Re-fetch after creation
         }
+        
+        const dbContent = contentSnap.data() as Partial<PortfolioContent>;
+        // Deep merge to ensure all nested objects have their default values if not in DB
+        return {
+            ...defaultContent,
+            ...dbContent,
+            hero: { ...defaultContent.hero, ...dbContent.hero },
+            about: { ...defaultContent.about, ...dbContent.about },
+            skills: { ...defaultContent.skills, ...dbContent.skills },
+            projects: { ...defaultContent.projects, ...dbContent.projects },
+            testimonials: { ...defaultContent.testimonials, ...dbContent.testimonials },
+            contact: { ...defaultContent.contact, ...dbContent.contact },
+        };
+
     } catch (error) {
-        console.error("Error fetching content from Firestore:", error);
+        console.error("Error in getPortfolioContent:", error);
+        // In case of error, return default content to prevent crash
         return defaultContent;
     }
 };
 
-export const setContent = async (content: Partial<PortfolioContent>): Promise<void> => {
+export const setContent = async (content: PortfolioContent): Promise<void> => {
     try {
         const contentDocRef = doc(db, CONTENT_COLLECTION_ID, CONTENT_DOCUMENT_ID);
         await setDoc(contentDocRef, content, { merge: true });

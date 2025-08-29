@@ -16,7 +16,7 @@ import { getPortfolioContent, setContent } from "@/lib/actions";
 
 interface PortfolioContextType {
   content: PortfolioContent;
-  updateContent: (newContent: Partial<PortfolioContent>) => Promise<void>;
+  updateContent: (newContent: PortfolioContent) => Promise<void>;
   isLoading: boolean;
 }
 
@@ -29,33 +29,35 @@ export const PortfolioProvider = ({ children }: { children: ReactNode }) => {
     useState<PortfolioContent>(defaultContent);
   const [isLoading, setIsLoading] = useState(true);
 
-  useEffect(() => {
-    const fetchContent = async () => {
-      setIsLoading(true);
-      try {
-        const portfolioContent = await getPortfolioContent();
-        setContentState(portfolioContent);
-      } catch (error) {
-        console.error("Error fetching portfolio content:", error);
-        setContentState(defaultContent); // Fallback to default
-      } finally {
-        setIsLoading(false);
-      }
-    };
-
-    fetchContent();
+  const loadContent = useCallback(async () => {
+    setIsLoading(true);
+    try {
+      const portfolioContent = await getPortfolioContent();
+      setContentState(portfolioContent);
+    } catch (error) {
+      console.error("Error fetching portfolio content:", error);
+      setContentState(defaultContent); // Fallback to default
+    } finally {
+      setIsLoading(false);
+    }
   }, []);
+
+  useEffect(() => {
+    loadContent();
+  }, [loadContent]);
 
   const updateContent = useCallback(async (newContent: PortfolioContent) => {
     try {
       await setContent(newContent);
       // Optimistically update state
-      setContentState(prevContent => ({...prevContent, ...newContent}));
+      setContentState(newContent);
     } catch (error) {
         console.error("Update failed:", error);
+        // Optionally, refetch content to revert optimistic update
+        await loadContent(); 
         throw error;
     }
-  }, []);
+  }, [loadContent]);
 
 
   return (
