@@ -10,11 +10,10 @@ import {
 } from "react";
 import {
   PortfolioContent,
-  getContent,
   setContent,
   defaultContent,
 } from "@/lib/content-store";
-import { onSnapshot, doc } from "firebase/firestore";
+import { onSnapshot, doc, getDoc } from "firebase/firestore";
 import { db } from "@/lib/firebase-config";
 
 interface PortfolioContextType {
@@ -36,46 +35,51 @@ export const PortfolioProvider = ({ children }: { children: ReactNode }) => {
     setIsLoading(true);
     const contentDocRef = doc(db, "portfolio", "main-content");
 
-    const unsubscribe = onSnapshot(contentDocRef, (doc) => {
-        if (doc.exists()) {
-            const dbContent = doc.data() as Partial<PortfolioContent>;
-             const newContent = {
-                ...defaultContent,
-                ...dbContent,
-                hero: { ...defaultContent.hero, ...dbContent.hero },
-                about: { ...defaultContent.about, ...dbContent.about },
-                skills: { ...defaultContent.skills, ...dbContent.skills },
-                projects: { ...defaultContent.projects, ...dbContent.projects },
-                testimonials: { ...defaultContent.testimonials, ...dbContent.testimonials },
-                contact: { ...defaultContent.contact, ...dbContent.contact },
-            };
-            setContentState(newContent);
+    const unsubscribe = onSnapshot(
+      contentDocRef,
+      (docSnapshot) => {
+        if (docSnapshot.exists()) {
+          // If document exists, merge with defaults to ensure all keys are present
+          const dbContent = docSnapshot.data() as Partial<PortfolioContent>;
+          const newContent = {
+            ...defaultContent,
+            ...dbContent,
+            hero: { ...defaultContent.hero, ...dbContent.hero },
+            about: { ...defaultContent.about, ...dbContent.about },
+            skills: { ...defaultContent.skills, ...dbContent.skills },
+            projects: { ...defaultContent.projects, ...dbContent.projects },
+            testimonials: {
+              ...defaultContent.testimonials,
+              ...dbContent.testimonials,
+            },
+            contact: { ...defaultContent.contact, ...dbContent.contact },
+          };
+          setContentState(newContent);
         } else {
-            // Document doesn't exist, maybe set default content in DB
-            setContent(defaultContent);
+          // Document doesn't exist, create it with default content
+          console.log("No content found in Firestore, setting default content.");
+          setContent(defaultContent).then(() => {
             setContentState(defaultContent);
+          });
         }
         setIsLoading(false);
-    }, (error) => {
+      },
+      (error) => {
         console.error("Error with Firestore listener:", error);
         // Fallback to local default content on error
         setContentState(defaultContent);
         setIsLoading(false);
-    });
+      }
+    );
 
     return () => unsubscribe();
   }, []);
 
-  const updateContent = useCallback(async (newContent: Partial<PortfolioContent>) => {
-    // We don't need to optimistically update the state anymore because
-    // onSnapshot will take care of updating the state when the data changes in Firestore.
+  const updateContent = useCallback(async (newContent: PortfolioContent) => {
     try {
-      const contentDocRef = doc(db, "portfolio", "main-content");
-      // Use set with merge:true to update or create the document.
       await setContent(newContent);
     } catch (error) {
         console.error("Update failed:", error);
-        // Optionally show an error to the user via toast
         throw error;
     }
   }, []);

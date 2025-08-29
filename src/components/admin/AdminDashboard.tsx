@@ -101,7 +101,9 @@ export default function AdminDashboard() {
 
   useEffect(() => {
     // Reset the form with the new content from context whenever it changes
-    form.reset(content);
+    if (content) {
+      form.reset(content);
+    }
   }, [content, form]);
 
   const { fields: projectFields, append: appendProject, remove: removeProject } = useFieldArray({
